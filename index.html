@@ -1,1 +1,40 @@
-
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Morax Files</title>
+<style>
+body {
+margin:0;
+background:black;
+color:white;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+height:100vh;
+font-family:Arial, sans-serif;
+}
+h1{font-weight:normal;margin-bottom:20px;}
+#timer{font-size:2em;letter-spacing:2px;}
+</style>
+</head>
+<body>
+<h1>Morax Files</h1>
+<div id="timer">24:00:00</div>
+<script>
+let time=86400;
+function update(){
+let h=Math.floor(time/3600);
+let m=Math.floor((time%3600)/60);
+let s=time%60;
+document.getElementById("timer").textContent=
+String(h).padStart(2,'0')+":"+
+String(m).padStart(2,'0')+":"+
+String(s).padStart(2,'0');
+if(time>0){time--;}
+}
+setInterval(update,1000);
+</script>
+</body>
+</html>
